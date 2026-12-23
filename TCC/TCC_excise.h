@@ -8,7 +8,7 @@ extern "C"
 
 #include <TCC/TCC_money.h>
 
-// Акциз на литр водки
+// РђРєС†РёР· РЅР° Р»РёС‚СЂ РІРѕРґРєРё
 #define TCC_EXCISE_VODKA_TAX_RATE 58
 
 

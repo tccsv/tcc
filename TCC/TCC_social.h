@@ -8,7 +8,7 @@ extern "C"
 
 #include <TCC/TCC_money.h>
 
-// Ставка
+// РЎС‚Р°РІРєР°
 #define TCC_SOCIAL_TAX_RATE 0.3f
 
 

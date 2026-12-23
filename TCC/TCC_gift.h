@@ -8,7 +8,7 @@ extern "C"
 
 #include <TCC/TCC_money.h>
 
-// Ставка налога на дарение
+// РЎС‚Р°РІРєР° РЅР°Р»РѕРіР° РЅР° РґР°СЂРµРЅРёРµ
 #define TCC_GIFT_TAX_RATE 0.13f
 
 

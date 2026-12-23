@@ -36,11 +36,11 @@ void checkShaderCompile(GLuint shader) {
 int test() {
     glewInit();
 
-    // Исходные данные
+    // РСЃС…РѕРґРЅС‹Рµ РґР°РЅРЅС‹Рµ
     float inputData[] = { 1.0f, 2.0f, 3.0f, 4.0f };
     size_t dataSize = sizeof(inputData);
 
-    // Создание буферов
+    // РЎРѕР·РґР°РЅРёРµ Р±СѓС„РµСЂРѕРІ
     GLuint inputBuffer, outputBuffer;
     glGenBuffers(1, &inputBuffer);
     glBindBuffer(GL_SHADER_STORAGE_BUFFER, inputBuffer);
@@ -51,35 +51,35 @@ int test() {
     glBindBuffer(GL_SHADER_STORAGE_BUFFER, outputBuffer);
     glBufferData(GL_SHADER_STORAGE_BUFFER, sizeof(float), &resultData, GL_DYNAMIC_DRAW);
 
-    // Создание вычислительного шейдера
+    // РЎРѕР·РґР°РЅРёРµ РІС‹С‡РёСЃР»РёС‚РµР»СЊРЅРѕРіРѕ С€РµР№РґРµСЂР°
     GLuint computeShader = glCreateShader(GL_COMPUTE_SHADER);
     glShaderSource(computeShader, 1, &computeShaderSource, NULL);
     glCompileShader(computeShader);
     checkShaderCompile(computeShader);
 
-    // Создание программы
+    // РЎРѕР·РґР°РЅРёРµ РїСЂРѕРіСЂР°РјРјС‹
     GLuint program = glCreateProgram();
     glAttachShader(program, computeShader);
     glLinkProgram(program);
 
-    // Установка буферов
+    // РЈСЃС‚Р°РЅРѕРІРєР° Р±СѓС„РµСЂРѕРІ
     glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, inputBuffer);
     glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 1, outputBuffer);
 
-    // Запуск вычислительного шейдера
+    // Р—Р°РїСѓСЃРє РІС‹С‡РёСЃР»РёС‚РµР»СЊРЅРѕРіРѕ С€РµР№РґРµСЂР°
     glUseProgram(program);
-    glDispatchCompute(4, 1, 1); // Запускаем 4 рабочих групп
+    glDispatchCompute(4, 1, 1); // Р—Р°РїСѓСЃРєР°РµРј 4 СЂР°Р±РѕС‡РёС… РіСЂСѓРїРї
 
-    // Синхронизация
+    // РЎРёРЅС…СЂРѕРЅРёР·Р°С†РёСЏ
     glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT);
 
-    // Получение результата
+    // РџРѕР»СѓС‡РµРЅРёРµ СЂРµР·СѓР»СЊС‚Р°С‚Р°
     glBindBuffer(GL_SHADER_STORAGE_BUFFER, outputBuffer);
     float* ptr = (float*)glMapBuffer(GL_SHADER_STORAGE_BUFFER, GL_READ_ONLY);
 
     printf("Sum: %f\n", *ptr);
 
-    // Освобождение ресурсов
+    // РћСЃРІРѕР±РѕР¶РґРµРЅРёРµ СЂРµСЃСѓСЂСЃРѕРІ
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
     glDeleteProgram(program);
     glDeleteShader(computeShader);
