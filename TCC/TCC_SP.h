@@ -8,7 +8,7 @@ extern "C"
 
 #include <TCC/TCC_money.h>
 
-// Ставка налога на продажу имущества
+// РЎС‚Р°РІРєР° РЅР°Р»РѕРіР° РЅР° РїСЂРѕРґР°Р¶Сѓ РёРјСѓС‰РµСЃС‚РІР°
 #define TCC_SP_TAX_RATE 0.13f
 #define TCC_SP_DEDUCTION 1000000
 

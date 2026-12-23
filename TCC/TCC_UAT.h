@@ -8,7 +8,7 @@ extern "C"
 
 #include <TCC/TCC_money.h>
 
-// —Ú‡‚Í‡ EC’Õ
+// –°—Ç–∞–≤–∫–∞ EC–•–ù
 #define TCC_UAT_TAX_RATE 0.06f
 
 

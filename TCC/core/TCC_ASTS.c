@@ -24,9 +24,9 @@ TCC_Money TCC_ASTS_Org_profitsTax(const TCC_MoneyNotes* profitsHistoryPtr, const
     return potentialRes > minTax ? potentialRes : minTax;
 }
 
-//УСН Доходы минус расходы
+//РЈРЎРќ Р”РѕС…РѕРґС‹ РјРёРЅСѓСЃ СЂР°СЃС…РѕРґС‹
 #define TCC_ASTS_PROFITS_MINUS_LOSSES_TAX_RATE 0.15f
-//TODO Проверить минималку и её условия
+//TODO РџСЂРѕРІРµСЂРёС‚СЊ РјРёРЅРёРјР°Р»РєСѓ Рё РµС‘ СѓСЃР»РѕРІРёСЏ
 #define TCC_ASTS_PROFITS_MINUS_LOSSES_MIN_TAX_RATE 0.01f
 TCC_Money TCC_ASTSprofitsMinusLosesTax(const TCC_MoneyNotes* profitsHistoryPtr,
     const TCC_MoneyNotes* losesHistoryPtr, const TCC_DateYear year)

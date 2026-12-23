@@ -8,7 +8,7 @@ extern "C"
 
 #include <TCC/TCC_money.h>
 
-// Ставка таможенной пошлины
+// РЎС‚Р°РІРєР° С‚Р°РјРѕР¶РµРЅРЅРѕР№ РїРѕС€Р»РёРЅС‹
 #define TCC_CD_TAX_RATE 0.1f
 
 
